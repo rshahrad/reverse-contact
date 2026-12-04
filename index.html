@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Reverse Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root{
+        --bg:#f4f6f3;
+        --surface:#ffffff;
+        --surface-2:#eef2ec;
+        --ink:#15211b;
+        --ink-soft:#43534a;
+        --line:#d8e0d6;
+        --green:#0d7a55;
+        --green-bright:#12a06e;
+        --green-soft:#e2f3ea;
+        --amber:#b97d10;
+        --amber-soft:#fbf0d7;
+        --red:#b3402e;
+        --phone-bg:#101613;
+        --phone-ink:#eef4ef;
+        --shadow:0 18px 40px -18px rgba(21,33,27,.28);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c120e;
+          --surface:#141c17;
+          --surface-2:#1a241d;
+          --ink:#e9f1ea;
+          --ink-soft:#a7b8ab;
+          --line:#2a382e;
+          --green:#3ecf9b;
+          --green-bright:#3ecf9b;
+          --green-soft:#173327;
+          --amber:#e5b95c;
+          --amber-soft:#33290f;
+          --phone-bg:#050807;
+          --phone-ink:#eef4ef;
+          --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+        line-height:1.75;font-size:16.5px;
+      }
+      .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+      a{color:var(--green)}
+      /* ---------- top bar ---------- */
+      .topbar{
+        display:flex;align-items:center;justify-content:space-between;gap:12px;
+        padding:16px 0 4px;
+      }
+      .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;letter-spacing:.2px}
+      .brand .mark{
+        width:38px;height:38px;border-radius:11px;background:var(--green);color:#fff;
+        display:grid;place-items:center;flex:none;
+      }
+      .brand .mark svg{width:22px;height:22px}
+      .lang-toggle{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+      .lang-toggle button{
+        border:0;background:transparent;color:var(--ink-soft);font:inherit;font-weight:700;
+        padding:4px 16px;border-radius:999px;cursor:pointer;min-height:2.25rem;
+      }
+      .lang-toggle button[aria-pressed="true"]{background:var(--green);color:#fff}
+      /* ---------- hero ---------- */
+      .hero{padding:44px 0 10px;text-align:center}
+      .hero h1{
+        font-size:clamp(1.9rem,5.2vw,3.3rem);line-height:1.35;font-weight:900;margin:0 auto 14px;max-width:22em;
+      }
+      .hero h1 .hl{color:var(--green)}
+      .hero p.lede{max-width:44em;margin:0 auto;color:var(--ink-soft);font-size:1.08rem}
+      .hero .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+      /* ---------- intro video ---------- */
+      .video-section{max-width:880px;margin:38px auto 4px;text-align:center}
+      .video-section h2{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:900;margin:0 0 6px;line-height:1.5}
+      .video-section .v-sub{color:var(--ink-soft);margin:0 auto 18px;max-width:40em;font-size:.98rem}
+      .video-frame{
+        position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--radius);
+        overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);
+      }
+      .video-frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+      .btn{
+        display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 22px;
+        font:inherit;font-weight:800;cursor:pointer;text-decoration:none;border:1px solid transparent;
+      }
+      .btn-primary{background:var(--green);color:#fff}
+      .btn-primary:hover{background:var(--green-bright)}
+      .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+      /* ---------- demo layout ---------- */
+      .demo{
+        display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start;
+        margin:44px 0 8px;
+      }
+      @media (max-width:900px){ .demo{grid-template-columns:1fr} }
+      .panel{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;box-shadow:var(--shadow);
+      }
+      .panel h2{margin:0 0 4px;font-size:1.25rem;font-weight:900}
+      .panel .hint{color:var(--ink-soft);font-size:.93rem;margin:0 0 18px}
+      .field{margin-bottom:14px}
+      .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+      .field input,.field select{
+        width:100%;font:inherit;padding:9px 13px;border-radius:10px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);
+      }
+      .field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px}
+      .demo-note{font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+      /* availability switch */
+      .avail-row{
+        display:flex;align-items:center;justify-content:space-between;gap:14px;
+        background:var(--green-soft);border-radius:12px;padding:12px 16px;margin:18px 0 6px;
+      }
+      .avail-row .t{font-weight:800}
+      .avail-row .s{font-size:.85rem;color:var(--ink-soft)}
+      .switch{
+        position:relative;width:58px;height:32px;flex:none;border-radius:999px;border:0;cursor:pointer;
+        background:#9fb3a4;transition:background .2s;padding:0;min-height:32px;
+      }
+      .switch::after{
+        content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;
+        background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.3);
+      }
+      .switch[aria-checked="true"]{background:var(--green)}
+      .switch[aria-checked="true"]::after{transform:translateX(-26px)}
+      [dir="ltr"] .switch[aria-checked="true"]::after{transform:translateX(26px)}
+      /* groups */
+      .group-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}
+      .group-tabs button{
+        font:inherit;font-weight:700;border:1px solid var(--line);background:var(--surface);
+        color:var(--ink-soft);border-radius:999px;padding:6px 18px;cursor:pointer;
+      }
+      .group-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .vis-list{display:grid;gap:8px}
+      .vis-row{
+        display:flex;align-items:center;justify-content:space-between;gap:12px;
+        border:1px solid var(--line);border-radius:10px;padding:8px 14px;
+      }
+      .vis-row .f{font-weight:600;font-size:.95rem}
+      .vis-row .switch{width:48px;height:27px;min-height:27px}
+      .vis-row .switch::after{width:21px;height:21px}
+      .vis-row .switch[aria-checked="true"]::after{transform:translateX(-21px)}
+      [dir="ltr"] .vis-row .switch[aria-checked="true"]::after{transform:translateX(21px)}
+      .publish-row{margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .notif-feed{margin-top:16px;display:grid;gap:8px}
+      .notif{
+        display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);
+        border-radius:10px;padding:10px 14px;font-size:.92rem;
+      }
+      .notif .dot{width:9px;height:9px;border-radius:50%;background:var(--green-bright);margin-top:9px;flex:none}
+      .notif.mail .dot{background:var(--amber)}
+      /* phone */
+      .phone-col{position:sticky;top:16px}
+      @media (max-width:900px){ .phone-col{position:static} }
+      .phone{
+        background:var(--phone-bg);color:var(--phone-ink);border-radius:34px;padding:14px;
+        box-shadow:var(--shadow);max-width:380px;margin:0 auto;
+      }
+      .phone-screen{background:#1b2420;border-radius:26px;padding:22px 20px 26px;min-height:480px}
+      @media (prefers-color-scheme: light){ .phone-screen{background:#22302a} }
+      .phone .as-label{font-size:.8rem;opacity:.65;text-align:center}
+      .viewer-switch{display:flex;gap:6px;justify-content:center;margin:10px 0 20px;flex-wrap:wrap}
+      .viewer-switch button{
+        font:inherit;font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.25);
+        background:transparent;color:var(--phone-ink);border-radius:999px;padding:4px 13px;cursor:pointer;min-height:2rem;
+      }
+      .viewer-switch button[aria-pressed="true"]{background:#fff;color:#14201b;border-color:#fff}
+      .avatar{
+        width:84px;height:84px;border-radius:50%;margin:4px auto 12px;display:grid;place-items:center;
+        background:var(--green);color:#fff;font-size:1.9rem;font-weight:900;
+      }
+      .phone .p-name{text-align:center;font-size:1.35rem;font-weight:900;line-height:1.4}
+      .phone .p-role{text-align:center;opacity:.7;font-size:.9rem;margin-bottom:16px}
+      .status-pill{
+        display:flex;align-items:center;gap:9px;justify-content:center;text-align:center;
+        border-radius:12px;padding:10px 12px;font-weight:700;font-size:.93rem;margin-bottom:18px;line-height:1.5;
+      }
+      .status-pill.ok{background:rgba(62,207,155,.16);color:#7fe7bd}
+      .status-pill.later{background:rgba(229,185,92,.15);color:#f0cd7e}
+      .status-pill .sd{width:11px;height:11px;border-radius:50%;flex:none}
+      .status-pill.ok .sd{background:#3ecf9b;box-shadow:0 0 0 5px rgba(62,207,155,.22)}
+      .status-pill.later .sd{background:#e5b95c;box-shadow:0 0 0 5px rgba(229,185,92,.2)}
+      .p-row{
+        display:flex;justify-content:space-between;gap:10px;padding:11px 2px;
+        border-top:1px solid rgba(255,255,255,.1);font-size:.95rem;
+      }
+      .p-row .k{opacity:.6;flex:none}
+      .p-row .v{font-weight:700;text-align:end;word-break:break-all}
+      .p-hidden{opacity:.45;font-style:italic;font-weight:400}
+      .p-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+      .p-actions span{
+        text-align:center;border-radius:12px;padding:11px 6px;font-weight:800;font-size:.92rem;
+        background:rgba(255,255,255,.1);
+      }
+      .p-actions span.call{background:var(--green);color:#fff}
+      .p-link{
+        margin-top:18px;text-align:center;font-size:.85rem;opacity:.85;direction:ltr;
+        display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
+      }
+      .badge-demo{
+        background:var(--amber);color:#231a02;font-size:.7rem;font-weight:900;border-radius:6px;
+        padding:1px 8px;letter-spacing:.2px;
+      }
+      .clock-line{text-align:center;font-size:.82rem;opacity:.65;margin-top:12px}
+      /* ---------- sections ---------- */
+      section.block{padding:52px 0 6px}
+      section.block h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:900;margin:0 0 8px;line-height:1.45}
+      section.block .sub{color:var(--ink-soft);max-width:46em;margin:0 0 26px}
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:820px){ .steps{grid-template-columns:1fr} }
+      .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+      .step .num{
+        width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);
+        display:grid;place-items:center;font-weight:900;font-size:1.15rem;margin-bottom:12px;
+      }
+      .step h3{margin:0 0 6px;font-size:1.08rem}
+      .step p{margin:0;color:var(--ink-soft);font-size:.95rem}
+      .problems{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+      .problem{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:20px 24px}
+      .problem + .problem{border-top:1px solid var(--line)}
+      @media (max-width:700px){ .problem{grid-template-columns:1fr} }
+      .problem .pain{font-weight:800}
+      .problem .pain::before{content:"✕ ";color:var(--red);font-weight:900}
+      .problem .fix{color:var(--ink-soft)}
+      .problem .fix::before{content:"✓ ";color:var(--green);font-weight:900}
+      /* builder */
+      .builder{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+      @media (max-width:900px){ .builder{grid-template-columns:1fr} }
+      .your-link{
+        direction:ltr;text-align:center;background:var(--surface-2);border:1px dashed var(--line);
+        border-radius:12px;padding:12px;font-weight:800;word-break:break-all;
+        display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
+      }
+      textarea.invite{
+        width:100%;font:inherit;font-size:.94rem;line-height:1.8;border:1px solid var(--line);
+        border-radius:12px;padding:14px;background:var(--surface);color:var(--ink);min-height:170px;resize:vertical;
+      }
+      .copied-msg{font-size:.88rem;color:var(--green);font-weight:700;min-height:1.4em}
+      /* growth plan */
+      .phases{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+      .phase{display:grid;grid-template-columns:170px 1fr auto;gap:8px 22px;padding:20px 24px;align-items:start}
+      .phase + .phase{border-top:1px solid var(--line)}
+      @media (max-width:700px){ .phase{grid-template-columns:1fr} }
+      .phase .when{font-weight:900;color:var(--green)}
+      .phase h3{margin:0 0 4px;font-size:1.05rem}
+      .phase p{margin:0;color:var(--ink-soft);font-size:.95rem}
+      .phase .goal{
+        background:var(--green-soft);color:var(--green);font-weight:900;border-radius:999px;
+        padding:5px 14px;font-size:.85rem;white-space:nowrap;justify-self:start;
+      }
+      .redlines{margin-top:20px;background:var(--amber-soft);border-radius:var(--radius);padding:20px 24px}
+      .redlines h3{margin:0 0 8px;font-size:1.02rem}
+      .redlines ul{margin:0;padding-inline-start:20px;color:var(--ink-soft)}
+      /* footer */
+      footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 44px}
+      .foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+      footer .f-brand{font-weight:900;font-size:1.05rem}
+      footer p{color:var(--ink-soft);font-size:.92rem;margin:6px 0 0;max-width:34em}
+      .article-links{display:grid;gap:10px}
+      .article-links .cap{font-weight:800;font-size:.9rem}
+      .article-links a{
+        display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+        border-radius:12px;padding:11px 16px;text-decoration:none;color:var(--ink);font-weight:700;min-height:3rem;
+      }
+      .article-links a:hover{border-color:var(--green)}
+      .article-links a .arr{color:var(--green);font-weight:900}
+      .foot-note{margin-top:22px;font-size:.82rem;color:var(--ink-soft)}
+      [dir="ltr"] .article-links .arr{transform:scaleX(-1)}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- top bar -->
+      <div class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" opacity="0"/><path d="M21 11.5a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v6h-6"/></svg>
+          </span>
+          <span>Reverse Contact</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language / زبان">
+          <button type="button" id="lang-fa" aria-pressed="true">فارسی</button>
+          <button type="button" id="lang-en" aria-pressed="false">English</button>
+        </div>
+      </div>
+
+      <!-- hero -->
+      <header class="hero">
+        <h1 data-i18n="hero_h1">اطلاعات تماس تو در گوشی همه است — <span class="hl">ولی دست خودت نیست.</span></h1>
+        <p class="lede" data-i18n="hero_lede">در کانتکت برعکس، خودت اطلاعات تماس خودت را کنترل می‌کنی: یک کارت، یک لینک. هر وقت شماره، ایمیل یا آدرست عوض شد، یک بار به‌روزش می‌کنی و همهٔ کانتکت‌هایت خودکار آخرین نسخه را دارند. چراغ سبز هم می‌گوید الان وقت خوبی برای زنگ زدن هست یا نه.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demo" data-i18n="cta_demo">دمو را امتحان کن</a>
+          <a class="btn btn-ghost" href="#build" data-i18n="cta_build">کارت خودت را بساز</a>
+          <a class="btn btn-ghost" href="#growth" data-i18n="cta_growth">برنامهٔ معرفی و رشد</a>
+          <a class="btn btn-ghost" href="#join" data-i18n="cta_join">عضو بنیان‌گذار شو</a>
+        </div>
+      </header>
+
+      <!-- intro video -->
+      <section class="video-section" aria-labelledby="video-h">
+        <h2 id="video-h" data-i18n="video_h">کانتکت برعکس در ۳۰ ثانیه</h2>
+        <p class="v-sub" data-i18n="video_sub">ویدیوی معرفی کوتاه: مشکل، راه‌حل، و چراغ سبزی که می‌گوید الان وقت خوبی برای زنگ زدن هست یا نه.</p>
+        <div class="video-frame">
+          <video id="intro-video" controls preload="metadata" playsinline src="assets/intro-video.mp4" aria-label="Reverse Contact intro video"></video>
+        </div>
+      </section>
+
+      <!-- live demo -->
+      <div class="demo" id="demo">
+        <div class="panel" aria-labelledby="owner-h">
+          <h2 id="owner-h" data-i18n="owner_h">تو صاحب کارتی — این پنل توست</h2>
+          <p class="hint" data-i18n="owner_hint">چیزی را عوض کن و ببین در گوشی کانتکت‌هایت چه اتفاقی می‌افتد. این یک دموی زنده است؛ داده‌ای جایی ذخیره نمی‌شود.</p>
+
+          <div class="field">
+            <label for="f-name" data-i18n="f_name">نام</label>
+            <input id="f-name" type="text" value="Rasool Shahrad" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="f-role" data-i18n="f_role">عنوان و شهر</label>
+            <input id="f-role" type="text" value="Real Estate Advisor · RA Realty Alliance · Vancouver" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="f-phone" data-i18n="f_phone">شماره تلفن</label>
+            <input id="f-phone" type="tel" value="+1 (604) 555-0148" autocomplete="off" dir="ltr" style="text-align:end" />
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n="f_email">ایمیل</label>
+            <input id="f-email" type="email" value="rasool@example.com" autocomplete="off" dir="ltr" style="text-align:end" />
+          </div>
+          <div class="field">
+            <label for="f-address" data-i18n="f_address">آدرس (فقط برای گروه‌هایی که اجازه بدهی)</label>
+            <input id="f-address" type="text" value="Langley, BC" autocomplete="off" />
+            <div class="demo-note" data-i18n="demo_note">شماره و ایمیل بالا نمونهٔ دمو هستند — مال خودت را بنویس تا ببینی چطور نمایش داده می‌شود.</div>
+          </div>
+
+          <div class="avail-row">
+            <div>
+              <div class="t" data-i18n="avail_t">آمادهٔ دریافت تماس</div>
+              <div class="s" data-i18n="avail_s">با این دکمه، برای همه چراغ سبز می‌شوی — هر ساعتی که باشد.</div>
+            </div>
+            <button type="button" class="switch" id="avail-switch" role="switch" aria-checked="false" aria-label="Available for calls"></button>
+          </div>
+
+          <div class="group-tabs" role="group" id="group-tabs" aria-label="Groups">
+            <button type="button" data-group="work" aria-pressed="true" data-i18n="g_work">کاری</button>
+            <button type="button" data-group="family" aria-pressed="false" data-i18n="g_family">خانواده</button>
+            <button type="button" data-group="friends" aria-pressed="false" data-i18n="g_friends">دوستان</button>
+          </div>
+          <p class="hint" style="margin-bottom:10px" data-i18n="vis_hint">هر گروه فقط فیلدهایی را می‌بیند که برایش روشن کرده‌ای:</p>
+          <div class="vis-list" id="vis-list">
+            <div class="vis-row">
+              <span class="f" data-i18n="v_phone">شماره تلفن</span>
+              <button type="button" class="switch vis" data-field="phone" role="switch" aria-checked="true" aria-label="Phone visible"></button>
+            </div>
+            <div class="vis-row">
+              <span class="f" data-i18n="v_email">ایمیل</span>
+              <button type="button" class="switch vis" data-field="email" role="switch" aria-checked="true" aria-label="Email visible"></button>
+            </div>
+            <div class="vis-row">
+              <span class="f" data-i18n="v_address">آدرس</span>
+              <button type="button" class="switch vis" data-field="address" role="switch" aria-checked="false" aria-label="Address visible"></button>
+            </div>
+          </div>
+
+          <div class="publish-row">
+            <button type="button" class="btn btn-primary" id="publish-btn" data-i18n="publish">به‌روزرسانی را منتشر کن</button>
+            <span class="copied-msg" id="publish-msg" role="status"></span>
+          </div>
+          <div class="notif-feed" id="notif-feed" aria-live="polite"></div>
+        </div>
+
+        <!-- phone preview -->
+        <div class="phone-col">
+          <div class="phone" aria-label="Phone preview">
+            <div class="phone-screen">
+              <div class="as-label" data-i18n="as_label">کانتکت‌هایت تو را این‌طور می‌بینند — به‌عنوان عضو گروه:</div>
+              <div class="viewer-switch" id="viewer-switch" role="group" aria-label="Viewing as">
+                <button type="button" data-group="work" aria-pressed="true" data-i18n="g_work">کاری</button>
+                <button type="button" data-group="family" aria-pressed="false" data-i18n="g_family">خانواده</button>
+                <button type="button" data-group="friends" aria-pressed="false" data-i18n="g_friends">دوستان</button>
+              </div>
+              <div class="avatar" id="p-avatar">R</div>
+              <div class="p-name" id="p-name">Rasool Shahrad</div>
+              <div class="p-role" id="p-role">Real Estate Advisor · RA Realty Alliance · Vancouver</div>
+              <div class="status-pill later" id="status-pill">
+                <span class="sd"></span><span id="status-text"></span>
+              </div>
+              <div class="p-row"><span class="k" data-i18n="v_phone">شماره تلفن</span><span class="v" id="p-phone" dir="ltr"></span></div>
+              <div class="p-row"><span class="k" data-i18n="v_email">ایمیل</span><span class="v" id="p-email" dir="ltr"></span></div>
+              <div class="p-row"><span class="k" data-i18n="v_address">آدرس</span><span class="v" id="p-address"></span></div>
+              <div class="p-actions">
+                <span class="call" data-i18n="call">تماس</span>
+                <span data-i18n="message">پیام</span>
+              </div>
+              <div class="p-link">
+                <span>reversecontact.app/u/rasool-shahrad</span>
+                <span class="badge-demo" data-i18n="badge_demo">نمونه</span>
+              </div>
+              <div class="clock-line" id="clock-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- how it works -->
+      <section class="block" id="how">
+        <h2 data-i18n="how_h">چطور کار می‌کند؟</h2>
+        <p class="sub" data-i18n="how_sub">امروز اطلاعات تو در گوشی دیگران دست آنهاست و کهنه می‌شود. کانتکت برعکس جهت را برمی‌گرداند: منبع حقیقت، خود تو هستی.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="num">۱</div>
+            <h3 data-i18n="s1_h">یک بار کارتت را بساز</h3>
+            <p data-i18n="s1_p">شماره، ایمیل و آدرست را وارد می‌کنی و برای هر گروه (کاری، خانواده، دوستان) مشخص می‌کنی چه چیزی را ببیند. لینک شخصی‌ات را می‌گیری.</p>
+          </div>
+          <div class="step">
+            <div class="num">۲</div>
+            <h3 data-i18n="s2_h">به جای شماره، لینکت را بده</h3>
+            <p data-i18n="s2_p">هر کس لینکت را ذخیره کند، دیگر لازم نیست نگران عوض شدن شماره‌ات باشی. در امضای ایمیل، بایوی شبکه‌های اجتماعی و کارت ویزیتت هم همین لینک می‌نشیند.</p>
+          </div>
+          <div class="step">
+            <div class="num">۳</div>
+            <h3 data-i18n="s3_h">یک بار به‌روز کن، همه خبردار می‌شوند</h3>
+            <p data-i18n="s3_p">شماره عوض شد؟ جابه‌جا شدی؟ در سفری و سیم‌کارت موقت داری؟ فقط پروفایلت را عوض کن — کاربرهای اپ فوری به‌روز می‌شوند و بقیه پیامک یا ایمیل می‌گیرند. دوطرفه هم هست: تغییرات کانتکت‌هایت هم به تو می‌رسد.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- problems -->
+      <section class="block" id="why">
+        <h2 data-i18n="why_h">چه مسئله‌هایی را حل می‌کند؟</h2>
+        <p class="sub" data-i18n="why_sub">از مقالهٔ «ایدهٔ کانتکت برعکس» — لینک کاملش در پایین صفحه است.</p>
+        <div class="problems">
+          <div class="problem">
+            <div class="pain" data-i18n="pr1_p">شماره‌ات عوض شده و نصف کانتکت‌هایت هنوز شمارهٔ قدیمی را دارند.</div>
+            <div class="fix" data-i18n="pr1_f">یک به‌روزرسانی در کارتت، و همهٔ گروه‌هایی که انتخاب کرده‌ای همان لحظه خبردار می‌شوند.</div>
+          </div>
+          <div class="problem">
+            <div class="pain" data-i18n="pr2_p">نمی‌دانی الان وقت خوبی برای زنگ زدن هست یا نه — مخصوصاً با اختلاف ساعت.</div>
+            <div class="fix" data-i18n="pr2_f">فقط به سبزها زنگ بزن: چراغ سبز یعنی صاحب کارت آمادهٔ تماس است و ساعت محلی و ساعت کاری‌اش هم خودکار حساب شده.</div>
+          </div>
+          <div class="problem">
+            <div class="pain" data-i18n="pr3_p">سال‌هاست اسیر یک شماره یا ایمیلی چون همه همان را دارند و عوض کردنش یعنی از دست دادن آدم‌ها.</div>
+            <div class="fix" data-i18n="pr3_f">لینکت ثابت می‌ماند؛ پشت آن هر چه را خواستی عوض کن. آدم‌ها لینک را دارند، نه شمارهٔ کهنه را.</div>
+          </div>
+          <div class="problem">
+            <div class="pain" data-i18n="pr4_p">کانتکت کاری و شخصی قاطی شده؛ همه همه‌چیز را می‌بینند.</div>
+            <div class="fix" data-i18n="pr4_f">برای هر گروه فقط همان فیلدهایی نمایش داده می‌شود که خودت اجازه داده‌ای — آدرس خانه هیچ‌وقت در کارت عمومی نیست.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- build your card -->
+      <section class="block" id="build">
+        <h2 data-i18n="build_h">کارت خودت را بساز</h2>
+        <p class="sub" data-i18n="build_sub">همین حالا یک پیش‌نمایش از کارتت ببین و متن دعوت آماده را کپی کن و برای کانتکت‌هایت بفرست. هر عضو جدید، خودش کانال معرفی عضو بعدی است.</p>
+        <div class="builder">
+          <div class="panel">
+            <div class="field">
+              <label for="b-name" data-i18n="b_name">نام تو</label>
+              <input id="b-name" type="text" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="b-phone" data-i18n="f_phone">شماره تلفن</label>
+              <input id="b-phone" type="tel" autocomplete="off" dir="ltr" style="text-align:end" />
+            </div>
+            <div class="field">
+              <label for="b-email" data-i18n="f_email">ایمیل</label>
+              <input id="b-email" type="email" autocomplete="off" dir="ltr" style="text-align:end" />
+            </div>
+            <div class="field">
+              <label data-i18n="b_link">لینک کارت تو</label>
+              <div class="your-link"><span id="b-link">reversecontact.app/u/your-name</span><span class="badge-demo" data-i18n="badge_demo">نمونه</span></div>
+              <div class="demo-note" data-i18n="b_link_note">این لینک فعلاً نمونهٔ نمایشی است؛ در نسخهٔ واقعی، آدرس شخصی تو می‌شود.</div>
+            </div>
+            <div class="field">
+              <label for="invite-text" data-i18n="b_invite">متن دعوت آماده — کپی کن و بفرست</label>
+              <textarea class="invite" id="invite-text"></textarea>
+            </div>
+            <div class="publish-row" style="margin-top:6px">
+              <button type="button" class="btn btn-primary" id="copy-invite" data-i18n="copy">کپی کردن متن دعوت</button>
+              <span class="copied-msg" id="copy-msg" role="status"></span>
+            </div>
+          </div>
+          <div class="phone-col">
+            <div class="phone" aria-label="Your card preview">
+              <div class="phone-screen">
+                <div class="as-label" data-i18n="b_preview">پیش‌نمایش کارت تو</div>
+                <div class="avatar" id="b-avatar">?</div>
+                <div class="p-name" id="b-pname">—</div>
+                <div class="p-role" data-i18n="b_member">عضو کانتکت برعکس</div>
+                <div class="status-pill ok"><span class="sd"></span><span data-i18n="b_always">همیشه به‌روز — صاحب کارت خودش آن را به‌روز نگه می‌دارد</span></div>
+                <div class="p-row"><span class="k" data-i18n="v_phone">شماره تلفن</span><span class="v" id="b-pphone" dir="ltr">—</span></div>
+                <div class="p-row"><span class="k" data-i18n="v_email">ایمیل</span><span class="v" id="b-pemail" dir="ltr">—</span></div>
+                <div class="p-actions">
+                  <span class="call" data-i18n="call">تماس</span>
+                  <span data-i18n="message">پیام</span>
+                </div>
+                <div class="p-link"><span id="b-plink">reversecontact.app/u/your-name</span><span class="badge-demo" data-i18n="badge_demo">نمونه</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- join -->
+      <section class="block" id="join">
+        <h2 data-i18n="join_h">به اعضای بنیان‌گذار بپیوند</h2>
+        <p class="sub" data-i18n="join_sub">شبکه از حلقهٔ اول شروع می‌شود: ۲۵ عضو بنیان‌گذار اول. نام و راه تماس‌ات را بنویس، متن آمادهٔ عضویت را کپی کن و در تلگرام برای رسول بفرست — او شخصاً کارتت را فعال می‌کند و لینکت را برمی‌گرداند.</p>
+        <div class="panel" style="max-width:640px">
+          <div class="field">
+            <label for="j-name" data-i18n="j_name">نام تو</label>
+            <input id="j-name" type="text" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="j-contact" data-i18n="j_contact">ایمیل یا آیدی تلگرام تو</label>
+            <input id="j-contact" type="text" autocomplete="off" dir="ltr" style="text-align:end" />
+          </div>
+          <div class="field">
+            <label for="join-text" data-i18n="j_msg">متن عضویت آماده</label>
+            <textarea class="invite" id="join-text" style="min-height:130px"></textarea>
+          </div>
+          <div class="publish-row" style="margin-top:6px">
+            <button type="button" class="btn btn-primary" id="copy-join" data-i18n="j_copy">۱ · متن عضویت را کپی کن</button>
+            <a class="btn btn-ghost" href="https://t.me/RasoolShahrad" target="_blank" rel="noopener" data-i18n="j_tg">۲ · در تلگرام برای رسول بفرست</a>
+            <span class="copied-msg" id="join-msg" role="status"></span>
+          </div>
+          <p class="demo-note" style="margin-top:12px" data-i18n="j_note">عضویت رایگان است. اطلاعاتت فقط برای ساختن کارت خودت استفاده می‌شود و گروه‌ها فقط همان فیلدهایی را می‌بینند که خودت اجازه بدهی.</p>
+        </div>
+      </section>
+
+      <!-- growth plan -->
+      <section class="block" id="growth">
+        <h2 data-i18n="growth_h">برنامهٔ معرفی و رشد</h2>
+        <p class="sub" data-i18n="growth_sub">پیام اصلی: «از امروز به جای شماره‌ات، لینکت را بده.» هر عضوی که کارتش را می‌سازد، برای فایده بردن باید لینکش را به کانتکت‌هایش بدهد — پس هر عضو جدید، خودش کانال معرفی است. کار ما فقط روشن کردن این چرخه در سه حلقهٔ اول است: آدم‌های خودت ← جامعهٔ خودت ← کانتکت‌های آنها.</p>
+        <div class="phases">
+          <div class="phase">
+            <div class="when" data-i18n="ph0_w">فاز ۰ · همین هفته</div>
+            <div>
+              <h3 data-i18n="ph0_h">خودت عضو شمارهٔ ۱ باش</h3>
+              <p data-i18n="ph0_p">کارت رسول زنده می‌شود و لینکش جای شماره در امضای ایمیل، بایوی تلگرام و اینستاگرام و کارت ویزیت دیجیتال می‌نشیند. هر ایمیلی که از این به بعد می‌رود، خودش یک معرفی است.</p>
+            </div>
+            <span class="goal" data-i18n="ph0_g">هدف: اولین کاربر واقعی</span>
+          </div>
+          <div class="phase">
+            <div class="when" data-i18n="ph1_w">فاز ۱ · هفتهٔ ۱ و ۲</div>
+            <div>
+              <h3 data-i18n="ph1_h">بذر اول: آدم‌های خودت</h3>
+              <p data-i18n="ph1_p">پیام شخصی و یکی‌یکی — نه انبوه و نه گروهی — به ۴۲ کانتکت کاری و مشتری، به‌علاوهٔ شبکهٔ هریسون و همکاران RA Realty؛ با همان پیش‌درآمد دوستانهٔ استراتژی وصل شدن دوباره. هر کس کارت ساخت، لینکش را برایت می‌فرستد و شبکه از روز اول دوطرفه شکل می‌گیرد.</p>
+            </div>
+            <span class="goal" data-i18n="ph1_g">هدف: ۲۵ عضو بنیان‌گذار</span>
+          </div>
+          <div class="phase">
+            <div class="when" data-i18n="ph2_w">فاز ۲ · هفتهٔ ۳ و ۴</div>
+            <div>
+              <h3 data-i18n="ph2_h">جامعهٔ خودت</h3>
+              <p data-i18n="ph2_p">مقالهٔ پیگیری «کانتکت برعکس ساخته شد» در نانوشتنی و بازنشرش در اینستاگرام، فیسبوک، تلگرام و ایکس؛ یک پست در کانال شخصی تلگرام و کانال نانوشتنی؛ یک پست معرفی در گروه فیسبوک «احیای زبان فارسی» (۴٬۱۰۰ عضو)؛ و یک پست انگلیسی در لینکدین به نام Russell Shah برای شبکهٔ کاری ونکوور.</p>
+            </div>
+            <span class="goal" data-i18n="ph2_g">هدف: ۱۰۰ عضو</span>
+          </div>
+          <div class="phase">
+            <div class="when" data-i18n="ph3_w">فاز ۳ · از ماه دوم</div>
+            <div>
+              <h3 data-i18n="ph3_h">چرخهٔ رشد داخل خود محصول</h3>
+              <p data-i18n="ph3_p">روی صفحهٔ هر کارت، دکمهٔ ثابت «کارت خودت را بساز» می‌نشیند؛ هر بازدیدکنندهٔ هر کارت یک عضو بالقوه است. لحظه‌های طلایی دعوت: عوض کردن شماره، جابه‌جایی خانه یا دفتر، سفر و سیم‌کارت موقت، شروع کار جدید — هر کس یکی از اینها را تجربه کند، درد محصول را همان لحظه حس می‌کند.</p>
+            </div>
+            <span class="goal" data-i18n="ph3_g">هدف: رشد خودبه‌خودی</span>
+          </div>
+          <div class="phase">
+            <div class="when" data-i18n="ph4_w">فاز ۴ · سنجش و تصمیم</div>
+            <div>
+              <h3 data-i18n="ph4_h">عددها تصمیم می‌گیرند</h3>
+              <p data-i18n="ph4_p">هر هفته: عضو جدید، کارت ساخته‌شده، تعداد به‌روزرسانی‌ها، و اینکه چند عضو از لینک کارت کس دیگری آمده‌اند. اگر صف انتظار از ۱۰۰ نفر گذشت، نسخهٔ واقعی با حساب کاربری و سینک iCloud و Google Contacts ساخته می‌شود و بعد اپ موبایل. اگر رشد از حلقهٔ اول جلوتر نرفت، پیام و لحظهٔ دعوت را اصلاح می‌کنیم، نه اینکه محصول را بزرگ‌تر کنیم.</p>
+            </div>
+            <span class="goal" data-i18n="ph4_g">هدف: تصمیم برای اپ واقعی</span>
+          </div>
+        </div>
+        <div class="redlines">
+          <h3 data-i18n="red_h">خط قرمزها</h3>
+          <ul>
+            <li data-i18n="red1">حریم خصوصی قلب اعتماد این محصول است: هر گروه فقط همان فیلدهایی را می‌بیند که صاحب کارت اجازه داده.</li>
+            <li data-i18n="red2">دعوت فقط شخصی و با رضایت — هیچ‌وقت آپلود دفترچهٔ تلفن دیگران یا پیام انبوه بدون اجازه.</li>
+            <li data-i18n="red3">آدرس خانه در کارت عمومی هیچ‌کس نمی‌آید.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- footer -->
+      <footer>
+        <div class="foot-grid">
+          <div>
+            <div class="f-brand">Reverse Contact</div>
+            <p data-i18n="foot_p">ایده و نوشتهٔ رسول شهراد بجستانی. این صفحه نسخهٔ حداقلی (MVP) ایده است برای آزمودن چرخهٔ دعوت؛ نسخهٔ کامل با حساب کاربری و اپ، قدم بعدی است.</p>
+          </div>
+          <div class="article-links">
+            <div class="cap" data-i18n="foot_cap">مقالهٔ اصلی ایده را بخوان:</div>
+            <a href="https://unwritable.org/%d8%a7%db%8c%d8%af%d9%87-%db%8c-%da%a9%d8%a7%d9%86%d8%aa%da%a9%d8%aa-%d8%a8%d8%b1%d8%b9%da%a9%d8%b3/" target="_blank" rel="noopener">
+              <span class="arr">←</span><span data-i18n="foot_fa">«ایدهٔ کانتکت برعکس» — نانوشتنی (فارسی)</span>
+            </a>
+            <a href="https://en.unwritable.org/posts/the-reverse-contact-idea/" target="_blank" rel="noopener">
+              <span class="arr">←</span><span>“The Reverse Contact Idea” — The Unwritable English</span>
+            </a>
+          </div>
+        </div>
+        <div class="foot-note" data-i18n="foot_note">لینک‌های reversecontact.app در این صفحه نمونهٔ نمایشی‌اند؛ دامنه در زمان عرضهٔ نسخهٔ واقعی ثبت می‌شود.</div>
+      </footer>
+    </div>
+    <script>
+      (function(){
+        "use strict";
+        var I18N = {
+          fa: {
+            hero_h1: 'اطلاعات تماس تو در گوشی همه است — <span class="hl">ولی دست خودت نیست.</span>',
+            hero_lede: "در کانتکت برعکس، خودت اطلاعات تماس خودت را کنترل می‌کنی: یک کارت، یک لینک. هر وقت شماره، ایمیل یا آدرست عوض شد، یک بار به‌روزش می‌کنی و همهٔ کانتکت‌هایت خودکار آخرین نسخه را دارند. چراغ سبز هم می‌گوید الان وقت خوبی برای زنگ زدن هست یا نه.",
+            cta_demo: "دمو را امتحان کن", cta_build: "کارت خودت را بساز", cta_growth: "برنامهٔ معرفی و رشد",
+            video_h: "کانتکت برعکس در ۳۰ ثانیه",
+            video_sub: "ویدیوی معرفی کوتاه: مشکل، راه‌حل، و چراغ سبزی که می‌گوید الان وقت خوبی برای زنگ زدن هست یا نه.",
+            owner_h: "تو صاحب کارتی — این پنل توست",
+            owner_hint: "چیزی را عوض کن و ببین در گوشی کانتکت‌هایت چه اتفاقی می‌افتد. این یک دموی زنده است؛ داده‌ای جایی ذخیره نمی‌شود.",
+            f_name: "نام", f_role: "عنوان و شهر", f_phone: "شماره تلفن", f_email: "ایمیل",
+            f_address: "آدرس (فقط برای گروه‌هایی که اجازه بدهی)",
+            demo_note: "شماره و ایمیل بالا نمونهٔ دمو هستند — مال خودت را بنویس تا ببینی چطور نمایش داده می‌شود.",
+            avail_t: "آمادهٔ دریافت تماس",
+            avail_s: "با این دکمه، برای همه چراغ سبز می‌شوی — هر ساعتی که باشد.",
+            g_work: "کاری", g_family: "خانواده", g_friends: "دوستان",
+            vis_hint: "هر گروه فقط فیلدهایی را می‌بیند که برایش روشن کرده‌ای:",
+            v_phone: "شماره تلفن", v_email: "ایمیل", v_address: "آدرس",
+            publish: "به‌روزرسانی را منتشر کن",
+            as_label: "کانتکت‌هایت تو را این‌طور می‌بینند — به‌عنوان عضو گروه:",
+            badge_demo: "نمونه", call: "تماس", message: "پیام",
+            how_h: "چطور کار می‌کند؟",
+            how_sub: "امروز اطلاعات تو در گوشی دیگران دست آنهاست و کهنه می‌شود. کانتکت برعکس جهت را برمی‌گرداند: منبع حقیقت، خود تو هستی.",
+            s1_h: "یک بار کارتت را بساز",
+            s1_p: "شماره، ایمیل و آدرست را وارد می‌کنی و برای هر گروه (کاری، خانواده، دوستان) مشخص می‌کنی چه چیزی را ببیند. لینک شخصی‌ات را می‌گیری.",
+            s2_h: "به جای شماره، لینکت را بده",
+            s2_p: "هر کس لینکت را ذخیره کند، دیگر لازم نیست نگران عوض شدن شماره‌ات باشی. در امضای ایمیل، بایوی شبکه‌های اجتماعی و کارت ویزیتت هم همین لینک می‌نشیند.",
+            s3_h: "یک بار به‌روز کن، همه خبردار می‌شوند",
+            s3_p: "شماره عوض شد؟ جابه‌جا شدی؟ در سفری و سیم‌کارت موقت داری؟ فقط پروفایلت را عوض کن — کاربرهای اپ فوری به‌روز می‌شوند و بقیه پیامک یا ایمیل می‌گیرند. دوطرفه هم هست: تغییرات کانتکت‌هایت هم به تو می‌رسد.",
+            why_h: "چه مسئله‌هایی را حل می‌کند؟",
+            why_sub: "از مقالهٔ «ایدهٔ کانتکت برعکس» — لینک کاملش در پایین صفحه است.",
+            pr1_p: "شماره‌ات عوض شده و نصف کانتکت‌هایت هنوز شمارهٔ قدیمی را دارند.",
+            pr1_f: "یک به‌روزرسانی در کارتت، و همهٔ گروه‌هایی که انتخاب کرده‌ای همان لحظه خبردار می‌شوند.",
+            pr2_p: "نمی‌دانی الان وقت خوبی برای زنگ زدن هست یا نه — مخصوصاً با اختلاف ساعت.",
+            pr2_f: "فقط به سبزها زنگ بزن: چراغ سبز یعنی صاحب کارت آمادهٔ تماس است و ساعت محلی و ساعت کاری‌اش هم خودکار حساب شده.",
+            pr3_p: "سال‌هاست اسیر یک شماره یا ایمیلی چون همه همان را دارند و عوض کردنش یعنی از دست دادن آدم‌ها.",
+            pr3_f: "لینکت ثابت می‌ماند؛ پشت آن هر چه را خواستی عوض کن. آدم‌ها لینک را دارند، نه شمارهٔ کهنه را.",
+            pr4_p: "کانتکت کاری و شخصی قاطی شده؛ همه همه‌چیز را می‌بینند.",
+            pr4_f: "برای هر گروه فقط همان فیلدهایی نمایش داده می‌شود که خودت اجازه داده‌ای — آدرس خانه هیچ‌وقت در کارت عمومی نیست.",
+            build_h: "کارت خودت را بساز",
+            build_sub: "همین حالا یک پیش‌نمایش از کارتت ببین و متن دعوت آماده را کپی کن و برای کانتکت‌هایت بفرست. هر عضو جدید، خودش کانال معرفی عضو بعدی است.",
+            b_name: "نام تو", b_link: "لینک کارت تو",
+            b_link_note: "این لینک فعلاً نمونهٔ نمایشی است؛ در نسخهٔ واقعی، آدرس شخصی تو می‌شود.",
+            b_invite: "متن دعوت آماده — کپی کن و بفرست",
+            copy: "کپی کردن متن دعوت", copied: "کپی شد ✓",
+            b_preview: "پیش‌نمایش کارت تو", b_member: "عضو کانتکت برعکس",
+            b_always: "همیشه به‌روز — صاحب کارت خودش آن را به‌روز نگه می‌دارد",
+            cta_join: "عضو بنیان‌گذار شو",
+            join_h: "به اعضای بنیان‌گذار بپیوند",
+            join_sub: "شبکه از حلقهٔ اول شروع می‌شود: ۲۵ عضو بنیان‌گذار اول. نام و راه تماس‌ات را بنویس، متن آمادهٔ عضویت را کپی کن و در تلگرام برای رسول بفرست — او شخصاً کارتت را فعال می‌کند و لینکت را برمی‌گرداند.",
+            j_name: "نام تو", j_contact: "ایمیل یا آیدی تلگرام تو",
+            j_msg: "متن عضویت آماده",
+            j_copy: "۱ · متن عضویت را کپی کن",
+            j_tg: "۲ · در تلگرام برای رسول بفرست",
+            j_note: "عضویت رایگان است. اطلاعاتت فقط برای ساختن کارت خودت استفاده می‌شود و گروه‌ها فقط همان فیلدهایی را می‌بینند که خودت اجازه بدهی.",
+            growth_h: "برنامهٔ معرفی و رشد",
+            growth_sub: "پیام اصلی: «از امروز به جای شماره‌ات، لینکت را بده.» هر عضوی که کارتش را می‌سازد، برای فایده بردن باید لینکش را به کانتکت‌هایش بدهد — پس هر عضو جدید، خودش کانال معرفی است. کار ما فقط روشن کردن این چرخه در سه حلقهٔ اول است: آدم‌های خودت ← جامعهٔ خودت ← کانتکت‌های آنها.",
+            ph0_w: "فاز ۰ · همین هفته", ph0_h: "خودت عضو شمارهٔ ۱ باش",
+            ph0_p: "کارت رسول زنده می‌شود و لینکش جای شماره در امضای ایمیل، بایوی تلگرام و اینستاگرام و کارت ویزیت دیجیتال می‌نشیند. هر ایمیلی که از این به بعد می‌رود، خودش یک معرفی است.",
+            ph0_g: "هدف: اولین کاربر واقعی",
+            ph1_w: "فاز ۱ · هفتهٔ ۱ و ۲", ph1_h: "بذر اول: آدم‌های خودت",
+            ph1_p: "پیام شخصی و یکی‌یکی — نه انبوه و نه گروهی — به ۴۲ کانتکت کاری و مشتری، به‌علاوهٔ شبکهٔ هریسون و همکاران RA Realty؛ با همان پیش‌درآمد دوستانهٔ استراتژی وصل شدن دوباره. هر کس کارت ساخت، لینکش را برایت می‌فرستد و شبکه از روز اول دوطرفه شکل می‌گیرد.",
+            ph1_g: "هدف: ۲۵ عضو بنیان‌گذار",
+            ph2_w: "فاز ۲ · هفتهٔ ۳ و ۴", ph2_h: "جامعهٔ خودت",
+            ph2_p: "مقالهٔ پیگیری «کانتکت برعکس ساخته شد» در نانوشتنی و بازنشرش در اینستاگرام، فیسبوک، تلگرام و ایکس؛ یک پست در کانال شخصی تلگرام و کانال نانوشتنی؛ یک پست معرفی در گروه فیسبوک «احیای زبان فارسی» (۴٬۱۰۰ عضو)؛ و یک پست انگلیسی در لینکدین به نام Russell Shah برای شبکهٔ کاری ونکوور.",
+            ph2_g: "هدف: ۱۰۰ عضو",
+            ph3_w: "فاز ۳ · از ماه دوم", ph3_h: "چرخهٔ رشد داخل خود محصول",
+            ph3_p: "روی صفحهٔ هر کارت، دکمهٔ ثابت «کارت خودت را بساز» می‌نشیند؛ هر بازدیدکنندهٔ هر کارت یک عضو بالقوه است. لحظه‌های طلایی دعوت: عوض کردن شماره، جابه‌جایی خانه یا دفتر، سفر و سیم‌کارت موقت، شروع کار جدید — هر کس یکی از اینها را تجربه کند، درد محصول را همان لحظه حس می‌کند.",
+            ph3_g: "هدف: رشد خودبه‌خودی",
+            ph4_w: "فاز ۴ · سنجش و تصمیم", ph4_h: "عددها تصمیم می‌گیرند",
+            ph4_p: "هر هفته: عضو جدید، کارت ساخته‌شده، تعداد به‌روزرسانی‌ها، و اینکه چند عضو از لینک کارت کس دیگری آمده‌اند. اگر صف انتظار از ۱۰۰ نفر گذشت، نسخهٔ واقعی با حساب کاربری و سینک iCloud و Google Contacts ساخته می‌شود و بعد اپ موبایل. اگر رشد از حلقهٔ اول جلوتر نرفت، پیام و لحظهٔ دعوت را اصلاح می‌کنیم، نه اینکه محصول را بزرگ‌تر کنیم.",
+            ph4_g: "هدف: تصمیم برای اپ واقعی",
+            red_h: "خط قرمزها",
+            red1: "حریم خصوصی قلب اعتماد این محصول است: هر گروه فقط همان فیلدهایی را می‌بیند که صاحب کارت اجازه داده.",
+            red2: "دعوت فقط شخصی و با رضایت — هیچ‌وقت آپلود دفترچهٔ تلفن دیگران یا پیام انبوه بدون اجازه.",
+            red3: "آدرس خانه در کارت عمومی هیچ‌کس نمی‌آید.",
+            foot_p: "ایده و نوشتهٔ رسول شهراد بجستانی. این صفحه نسخهٔ حداقلی (MVP) ایده است برای آزمودن چرخهٔ دعوت؛ نسخهٔ کامل با حساب کاربری و اپ، قدم بعدی است.",
+            foot_cap: "مقالهٔ اصلی ایده را بخوان:",
+            foot_fa: "«ایدهٔ کانتکت برعکس» — نانوشتنی (فارسی)",
+            foot_note: "لینک‌های reversecontact.app در این صفحه نمونهٔ نمایشی‌اند؛ دامنه در زمان عرضهٔ نسخهٔ واقعی ثبت می‌شود.",
+            not_shared: "با این گروه به اشتراک گذاشته نشده",
+            status_on: "چراغ سبز روشن است — الان آمادهٔ دریافت تماس است",
+            status_ok: "الان وقت خوبی برای تماس است",
+            status_later: "الان وقت مناسبی نیست — بهترین زمان برای این گروه: ",
+            win_work: "روزهای کاری، ۹ صبح تا ۵ عصر به وقت ونکوور",
+            win_family: "روزهای کاری ۵ تا ۸ عصر و آخر هفته ۱۰ صبح تا ۸ شب، به وقت ونکوور",
+            win_friends: "هر روز ۱۰ صبح تا ۹ شب، به وقت ونکوور",
+            clock: "هم‌اکنون در ونکوور: ",
+            published: "منتشر شد — همهٔ کسانی که کارتت را دارند خبردار شدند ✓",
+            nums: ["۱","۲","۳"]
+          },
+          en: {
+            hero_h1: 'Your contact details live in everyone else\u2019s phone — <span class="hl">but you don\u2019t control them.</span>',
+            hero_lede: "Reverse Contact flips that. You control your own contact info: one card, one link. Change your number, email or address once, and everyone who has your card automatically gets the latest version. A green light also tells them whether now is a good time to call.",
+            cta_demo: "Try the live demo", cta_build: "Build your own card", cta_growth: "Launch & growth plan",
+            video_h: "Reverse Contact in 30 seconds",
+            video_sub: "A short intro video: the problem, the fix, and the green light that says whether now is a good time to call.",
+            owner_h: "You own the card — this is your panel",
+            owner_hint: "Change something and watch what happens on your contacts' phones. This is a live demo; nothing is stored anywhere.",
+            f_name: "Name", f_role: "Title & city", f_phone: "Phone number", f_email: "Email",
+            f_address: "Address (only for groups you allow)",
+            demo_note: "The phone and email above are demo samples — type your own to see how they appear.",
+            avail_t: "Available for calls",
+            avail_s: "Flip this on and you show a green light to everyone — whatever the hour.",
+            g_work: "Work", g_family: "Family", g_friends: "Friends",
+            vis_hint: "Each group only sees the fields you switch on for it:",
+            v_phone: "Phone number", v_email: "Email", v_address: "Address",
+            publish: "Publish update",
+            as_label: "Your contacts see you like this — as a member of the group:",
+            badge_demo: "Demo", call: "Call", message: "Message",
+            how_h: "How it works",
+            how_sub: "Today, your information sits in other people's phones, in their hands, going stale. Reverse Contact reverses the direction: you are the source of truth.",
+            s1_h: "Build your card once",
+            s1_p: "Enter your number, email and address, and choose what each group (work, family, friends) is allowed to see. You get your personal link.",
+            s2_h: "Give your link, not your number",
+            s2_p: "Anyone who saves your link never has to worry about your number changing again. The same link goes in your email signature, social bios and digital business card.",
+            s3_h: "Update once — everyone knows",
+            s3_p: "New number? Moved? Travelling on a temporary SIM? Just change your profile — app users update instantly, everyone else gets a text or email. It works both ways: your contacts' changes reach you too.",
+            why_h: "What problems it solves",
+            why_sub: "From the article \u201CThe Reverse Contact Idea\u201D — full link at the bottom of this page.",
+            pr1_p: "Your number changed and half your contacts still have the old one.",
+            pr1_f: "One update on your card, and every group you choose is notified the same moment.",
+            pr2_p: "You never know if now is a good time to call — especially across time zones.",
+            pr2_f: "Only call the green ones: a green light means the owner is ready to talk, with local time and working hours already factored in.",
+            pr3_p: "You are trapped by a number or email you have had for years, because everyone has it and changing it means losing people.",
+            pr3_f: "Your link stays the same; change anything behind it. People hold the link, not the stale number.",
+            pr4_p: "Work and personal contacts are mixed together; everyone sees everything.",
+            pr4_f: "Each group sees only the fields you allowed — a home address never appears on a public card.",
+            build_h: "Build your own card",
+            build_sub: "See a live preview of your card right now, then copy the ready-made invite message and send it to your contacts. Every new member is the channel that introduces the next one.",
+            b_name: "Your name", b_link: "Your card link",
+            b_link_note: "This link is a display sample for now; in the real release it becomes your personal address.",
+            b_invite: "Ready-made invite message — copy & send",
+            copy: "Copy the invite message", copied: "Copied ✓",
+            b_preview: "Preview of your card", b_member: "Reverse Contact member",
+            b_always: "Always up to date — the owner keeps this card current",
+            cta_join: "Become a founding member",
+            join_h: "Join the founding members",
+            join_sub: "The network starts with the first ring: the first 25 founding members. Write your name and a way to reach you, copy the ready-made join message and send it to Rasool on Telegram — he personally activates your card and sends your link back.",
+            j_name: "Your name", j_contact: "Your email or Telegram handle",
+            j_msg: "Ready-made join message",
+            j_copy: "1 · Copy the join message",
+            j_tg: "2 · Send it to Rasool on Telegram",
+            j_note: "Joining is free. Your details are used only to build your own card, and groups only ever see the fields you allow.",
+            growth_h: "Launch & growth plan",
+            growth_sub: "The core message: \u201CFrom today, give your link instead of your number.\u201D Every member who builds a card has to share their link with their contacts to benefit — so every new member is an introduction channel. Our job is only to light the loop in the first three rings: your people → your communities → their contacts.",
+            ph0_w: "Phase 0 · This week", ph0_h: "Be member #1 yourself",
+            ph0_p: "Rasool's card goes live and its link replaces his number in his email signature, Telegram and Instagram bios and digital business card. Every email sent from now on is itself an introduction.",
+            ph0_g: "Goal: first real user",
+            ph1_w: "Phase 1 · Weeks 1–2", ph1_h: "First seed: your own people",
+            ph1_p: "Personal, one-to-one messages — never bulk, never group blasts — to the 42 business and client contacts, plus the Harrison network and RA Realty colleagues, with the same friendly reconnection opening. Everyone who builds a card sends their link back, so the network is two-way from day one.",
+            ph1_g: "Goal: 25 founding members",
+            ph2_w: "Phase 2 · Weeks 3–4", ph2_h: "Your own communities",
+            ph2_p: "A follow-up article, \u201CReverse Contact Is Built\u201D, on Unwritable, mirrored to Instagram, Facebook, Telegram and X; a post on the personal Telegram channel and the Unwritable channel; one introductory post in the Persian Language Revival Facebook group (4,100 members); and an English LinkedIn post as Russell Shah for the Vancouver work network.",
+            ph2_g: "Goal: 100 members",
+            ph3_w: "Phase 3 · Month 2 on", ph3_h: "The growth loop inside the product",
+            ph3_p: "Every card page carries a fixed \u201CBuild your own card\u201D button; every visitor of every card is a potential member. The golden invite moments: changing a number, moving home or office, travelling on a temporary SIM, starting a new job — anyone living one of these feels the product's pain that very moment.",
+            ph3_g: "Goal: self-sustaining growth",
+            ph4_w: "Phase 4 · Measure & decide", ph4_h: "The numbers decide",
+            ph4_p: "Every week: new members, cards built, number of updates, and how many members arrived through someone else's card link. If the waitlist passes 100, the real version gets built — accounts, iCloud and Google Contacts sync, then a mobile app. If growth stalls in the first ring, we fix the message and the invite moment, not make the product bigger.",
+            ph4_g: "Goal: decide on the real app",
+            red_h: "Red lines",
+            red1: "Privacy is the heart of trust in this product: each group sees only the fields the card owner allowed.",
+            red2: "Invites are personal and consensual only — never upload someone else's address book or send bulk messages without permission.",
+            red3: "A home address never appears on anyone's public card.",
+            foot_p: "An idea by Rasool Shahrad Bejestani. This page is the minimum viable product (MVP) of the idea, built to test the invite loop; the full version with accounts and an app is the next step.",
+            foot_cap: "Read the original article:",
+            foot_fa: "\u201CThe Idea of Reverse Contact\u201D — Unwritable (Persian)",
+            foot_note: "The reversecontact.app links on this page are display samples; the domain will be registered when the real version launches.",
+            not_shared: "Not shared with this group",
+            status_on: "Green light is on — available for a call right now",
+            status_ok: "Now is a good time to call",
+            status_later: "Not a good time right now — best window for this group: ",
+            win_work: "Weekdays, 9 a.m.–5 p.m. Vancouver time",
+            win_family: "Weekdays 5–8 p.m. and weekends 10 a.m.–8 p.m., Vancouver time",
+            win_friends: "Every day, 10 a.m.–9 p.m. Vancouver time",
+            clock: "Vancouver right now: ",
+            published: "Published — everyone who has your card was notified ✓",
+            nums: ["1","2","3"]
+          }
+        };
+        var NOTIFS = {
+          fa: [
+            {cls:"", txt:"سارا م. (خانواده) — در اپ است؛ کارت تو همین حالا برایش به‌روز شد."},
+            {cls:"", txt:"دنیل ک. (کاری) — در اپ است؛ به‌روزرسانی را فوری دید."},
+            {cls:"mail", txt:"لیلا ر. (دوستان) — هنوز عضو نیست؛ ایمیل اطلاع‌رسانی برایش رفت."},
+            {cls:"mail", txt:"مارک ت. (کاری) — هنوز عضو نیست؛ پیامک اطلاع‌رسانی برایش رفت."}
+          ],
+          en: [
+            {cls:"", txt:"Sara M. (Family) — on the app; your card just updated for her."},
+            {cls:"", txt:"Daniel K. (Work) — on the app; saw the update instantly."},
+            {cls:"mail", txt:"Leila R. (Friends) — not a member yet; a notification email went out."},
+            {cls:"mail", txt:"Mark T. (Work) — not a member yet; a notification text went out."}
+          ]
+        };
+        var lang = "fa";
+        var T = function(k){ return I18N[lang][k]; };
+
+        /* ----- state ----- */
+        var visibility = {
+          work:    { phone:true,  email:true,  address:false },
+          family:  { phone:true,  email:true,  address:true  },
+          friends: { phone:true,  email:false, address:false }
+        };
+        var editGroup = "work";
+        var viewGroup = "work";
+        var available = false;
+
+        function $(id){ return document.getElementById(id); }
+
+        /* ----- owner panel ----- */
+        function syncVisSwitches(){
+          document.querySelectorAll(".switch.vis").forEach(function(sw){
+            sw.setAttribute("aria-checked", visibility[editGroup][sw.dataset.field] ? "true" : "false");
+          });
+        }
+        document.querySelectorAll("#group-tabs button").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            editGroup = btn.dataset.group;
+            document.querySelectorAll("#group-tabs button").forEach(function(b){
+              b.setAttribute("aria-pressed", b.dataset.group === editGroup ? "true" : "false");
+            });
+            syncVisSwitches();
+          });
+        });
+        document.querySelectorAll(".switch.vis").forEach(function(sw){
+          sw.addEventListener("click", function(){
+            var f = sw.dataset.field;
+            visibility[editGroup][f] = !visibility[editGroup][f];
+            syncVisSwitches();
+            renderPhone();
+          });
+        });
+        $("avail-switch").addEventListener("click", function(){
+          available = !available;
+          this.setAttribute("aria-checked", available ? "true" : "false");
+          renderStatus();
+        });
+
+        /* ----- phone preview ----- */
+        document.querySelectorAll("#viewer-switch button").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            viewGroup = btn.dataset.group;
+            document.querySelectorAll("#viewer-switch button").forEach(function(b){
+              b.setAttribute("aria-pressed", b.dataset.group === viewGroup ? "true" : "false");
+            });
+            renderPhone();
+          });
+        });
+        function setRow(el, value, visible){
+          if(visible){
+            el.textContent = value;
+            el.classList.remove("p-hidden");
+          } else {
+            el.textContent = T("not_shared");
+            el.classList.add("p-hidden");
+          }
+        }
+        function renderPhone(){
+          var name = $("f-name").value || "—";
+          $("p-name").textContent = name;
+          $("p-avatar").textContent = name.trim().charAt(0).toUpperCase() || "?";
+          $("p-role").textContent = $("f-role").value;
+          var vis = visibility[viewGroup];
+          setRow($("p-phone"), $("f-phone").value, vis.phone);
+          setRow($("p-email"), $("f-email").value, vis.email);
+          setRow($("p-address"), $("f-address").value, vis.address);
+          renderStatus();
+        }
+        ["f-name","f-role","f-phone","f-email","f-address"].forEach(function(id){
+          $(id).addEventListener("input", renderPhone);
+        });
+
+        /* ----- green light logic (Vancouver time) ----- */
+        function vancouverNow(){
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Vancouver", weekday: "short", hour: "numeric", hourCycle: "h23"
+          }).formatToParts(new Date());
+          var day = "", hour = 0;
+          parts.forEach(function(p){
+            if(p.type === "weekday") day = p.value;
+            if(p.type === "hour") hour = parseInt(p.value, 10) % 24;
+          });
+          return { day: day, hour: hour };
+        }
+        function inWindow(group, now){
+          var weekday = ["Mon","Tue","Wed","Thu","Fri"].indexOf(now.day) >= 0;
+          var weekend = !weekday;
+          if(group === "work") return weekday && now.hour >= 9 && now.hour < 17;
+          if(group === "family"){
+            if(weekday) return now.hour >= 17 && now.hour < 20;
+            return now.hour >= 10 && now.hour < 20;
+          }
+          return now.hour >= 10 && now.hour < 21; /* friends */
+        }
+        function renderStatus(){
+          var pill = $("status-pill"), txt = $("status-text");
+          var now = vancouverNow();
+          if(available){
+            pill.className = "status-pill ok";
+            txt.textContent = T("status_on");
+          } else if(inWindow(viewGroup, now)){
+            pill.className = "status-pill ok";
+            txt.textContent = T("status_ok");
+          } else {
+            pill.className = "status-pill later";
+            txt.textContent = T("status_later") + T("win_" + viewGroup);
+          }
+          var clockFmt = new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-US", {
+            timeZone: "America/Vancouver", weekday: "long", hour: "2-digit", minute: "2-digit", hour12: false
+          });
+          $("clock-line").textContent = T("clock") + clockFmt.format(new Date());
+        }
+        setInterval(renderStatus, 60000);
+
+        /* ----- publish ----- */
+        $("publish-btn").addEventListener("click", function(){
+          var feed = $("notif-feed");
+          feed.innerHTML = "";
+          NOTIFS[lang].forEach(function(n, i){
+            var d = document.createElement("div");
+            d.className = "notif" + (n.cls ? " " + n.cls : "");
+            d.innerHTML = '<span class="dot"></span><span></span>';
+            d.querySelector("span:last-child").textContent = n.txt;
+            d.style.opacity = "0";
+            feed.appendChild(d);
+            setTimeout(function(){ d.style.transition = "opacity .4s"; d.style.opacity = "1"; }, 120 * (i + 1));
+          });
+          $("publish-msg").textContent = T("published");
+        });
+
+        /* ----- card builder ----- */
+        var inviteDirty = false;
+        $("invite-text").addEventListener("input", function(){ inviteDirty = true; });
+        function slugify(s){
+          return s.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-") || "your-name";
+        }
+        function inviteText(){
+          var name = $("b-name").value.trim();
+          var link = "reversecontact.app/u/" + slugify(name || "your-name");
+          if(lang === "fa"){
+            return "سلام! کارت «کانتکت برعکس» خودم را ساختم: به جای اینکه شماره و ایمیلم در گوشی همه کهنه شود، یک لینک دارم که همیشه به‌روز است و خودم کنترلش می‌کنم. این لینک من است:\n" + link + "\nاگر ذخیره‌اش کنی، هر وقت شماره یا ایمیلم عوض شد خودت خبردار می‌شوی. اگر دوست داشتی، برای خودت هم رایگان یکی بساز — خوشحال می‌شوم از بنیان‌گذارها باشی.\n— " + (name || "");
+          }
+          return "Hi! I just made my Reverse Contact card: instead of my number and email going stale in everyone's phone, I have one link that is always up to date — and I control it. Here is mine:\n" + link + "\nSave it, and whenever my number or email changes, you'll know automatically. If you like, make one for yourself too — it's free, and I'd love you to be one of the founding members.\n— " + (name || "");
+        }
+        function renderBuilder(){
+          var name = $("b-name").value;
+          var link = "reversecontact.app/u/" + slugify(name || "your-name");
+          $("b-link").textContent = link;
+          $("b-plink").textContent = link;
+          $("b-pname").textContent = name.trim() || "—";
+          $("b-avatar").textContent = name.trim().charAt(0).toUpperCase() || "?";
+          $("b-pphone").textContent = $("b-phone").value || "—";
+          $("b-pemail").textContent = $("b-email").value || "—";
+          if(!inviteDirty) $("invite-text").value = inviteText();
+        }
+        ["b-name","b-phone","b-email"].forEach(function(id){
+          $(id).addEventListener("input", renderBuilder);
+        });
+        $("copy-invite").addEventListener("click", function(){
+          var ta = $("invite-text");
+          function done(){ $("copy-msg").textContent = T("copied"); }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+          } else {
+            ta.select(); document.execCommand("copy"); done();
+          }
+        });
+
+        /* ----- join ----- */
+        var joinDirty = false;
+        $("join-text").addEventListener("input", function(){ joinDirty = true; });
+        function joinText(){
+          var name = $("j-name").value.trim();
+          var contact = $("j-contact").value.trim();
+          var link = "reversecontact.app/u/" + slugify(name || "your-name");
+          if(lang === "fa"){
+            return "سلام رسول! می‌خواهم از اعضای بنیان‌گذار «کانتکت برعکس» باشم.\nنام: " + (name || "—") + "\nراه تماس من: " + (contact || "—") + "\nلینک کارت من (نمونه): " + link;
+          }
+          return "Hi Rasool! I'd like to join Reverse Contact as a founding member.\nName: " + (name || "—") + "\nReach me at: " + (contact || "—") + "\nMy card link (sample): " + link;
+        }
+        function renderJoin(){
+          if(!joinDirty) $("join-text").value = joinText();
+        }
+        ["j-name","j-contact"].forEach(function(id){
+          $(id).addEventListener("input", renderJoin);
+        });
+        $("copy-join").addEventListener("click", function(){
+          var ta = $("join-text");
+          function done(){ $("join-msg").textContent = T("copied"); }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+          } else {
+            ta.select(); document.execCommand("copy"); done();
+          }
+        });
+
+        /* ----- language ----- */
+        var VIDEO_SRC = { fa: "assets/intro-video.mp4", en: "assets/intro-video-en.mp4" };
+        function swapIntroVideo(l){
+          var v = $("intro-video");
+          if(!v) return;
+          var target = VIDEO_SRC[l];
+          if(!target) return;
+          var current = v.getAttribute("src") || "";
+          if(current === target) return;
+          try { v.pause(); } catch(e) {}
+          v.removeAttribute("src");
+          v.load();
+          v.setAttribute("src", target);
+          v.load();
+        }
+        function applyLang(l){
+          lang = l;
+          swapIntroVideo(l);
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === "fa" ? "rtl" : "ltr";
+          $("lang-fa").setAttribute("aria-pressed", l === "fa" ? "true" : "false");
+          $("lang-en").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+          document.querySelectorAll("[data-i18n]").forEach(function(el){
+            var k = el.getAttribute("data-i18n");
+            if(I18N[l][k] !== undefined) el.innerHTML = I18N[l][k];
+          });
+          document.querySelectorAll(".step .num").forEach(function(el, i){
+            el.textContent = I18N[l].nums[i];
+          });
+          inviteDirty = false;
+          joinDirty = false;
+          renderPhone();
+          renderBuilder();
+          renderJoin();
+          $("join-msg").textContent = "";
+          $("notif-feed").innerHTML = "";
+          $("publish-msg").textContent = "";
+          $("copy-msg").textContent = "";
+        }
+        $("lang-fa").addEventListener("click", function(){ applyLang("fa"); });
+        $("lang-en").addEventListener("click", function(){ applyLang("en"); });
+
+        /* ----- init ----- */
+        syncVisSwitches();
+        renderPhone();
+        renderBuilder();
+        renderJoin();
+      })();
+    </script>
+  </body>
+</html>

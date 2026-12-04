@@ -1,0 +1,8 @@
+# Files Git should NOT track.
+# Lesson: .gitignore is a list of things that live in the folder
+# but do not belong in the shared history — system files, audits, drafts.
+
+.DS_Store
+Thumbs.db
+audits/
+*.log
