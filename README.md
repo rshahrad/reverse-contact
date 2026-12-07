@@ -24,3 +24,4 @@ assets/
 
 This repository is Rasool's hands-on GitHub learning project.
 Git history here is the lesson: each commit is one small, named step.
+Progress: Lessons 1–7 done — the hero headline on `main` arrived through Pull Request #1, proposed on a branch, reviewed and merged by Rasool.
